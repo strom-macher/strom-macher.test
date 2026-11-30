@@ -31,6 +31,63 @@
     a.addEventListener("click", function () { track("telefon"); });
   });
 
+
+  /* ---------- 7. Einwilligung + Meta-Pixel ----------
+     Das Meta-Pixel (Facebook-Zähler) lädt nur, wenn der Besucher zustimmt.
+     Gespeichert wird nur die Auswahl selbst (technisch notwendig). */
+  var PIXEL_ID = "764013846797094";
+  var CONSENT_KEY = "sm_lp_marketing"; // "ja" oder "nein"
+  function getConsent() { try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } }
+  function setConsent(val) { try { localStorage.setItem(CONSENT_KEY, val); } catch (e) {} }
+  function loadPixel() {
+    if (window.fbq) return;
+    /* Standard-Code von Meta */
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", PIXEL_ID);
+    window.fbq("track", "PageView");
+  }
+  var bar = null;
+  function hideBar() { if (bar) { bar.hidden = true; } }
+  function showBar() {
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.className = "consent-bar";
+      bar.setAttribute("role", "dialog");
+      bar.setAttribute("aria-label", "Einwilligung");
+      bar.innerHTML =
+        '<div class="consent-inner">' +
+          '<p>Dürfen wir messen, ob Sie über unsere Werbung auf Facebook oder Instagram gekommen sind? ' +
+          'Dafür nutzen wir mit Ihrer Zustimmung das Meta-Pixel. ' +
+          '<a href="https://www.strom-macher.at/datenschutz.html#meta-pixel" target="_blank" rel="noopener">Mehr dazu</a></p>' +
+          '<div class="consent-actions">' +
+            '<button type="button" class="btn btn-light btn-sm" data-consent="nein">Ablehnen</button>' +
+            '<button type="button" class="btn btn-light btn-sm" data-consent="ja">Zustimmen</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(bar);
+      bar.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-consent]");
+        if (!b) return;
+        var val = b.getAttribute("data-consent");
+        var before = getConsent();
+        setConsent(val);
+        track("einwilligung", { grund: val });
+        hideBar();
+        if (val === "ja") loadPixel();
+        else if (before === "ja" && window.fbq) location.reload(); // Pixel war schon geladen: neu laden, damit es weg ist
+      });
+    }
+    bar.hidden = false;
+  }
+  var consent = getConsent();
+  if (consent === "ja") loadPixel();
+  else if (!consent) showBar();
+  document.querySelectorAll("[data-cookie-settings]").forEach(function (b) {
+    b.addEventListener("click", function () { showBar(); });
+  });
+
   /* ---------- 1. Ort aus ?ort= einsetzen (passend zur Anzeige) ---------- */
   var ort = (params.get("ort") || "").trim();
   var ortOk = /^[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß .\-]{1,39}$/.test(ort);
@@ -242,7 +299,13 @@
         })
         .then(function () {
           track("gesendet", { formular: fname });
-          window.location.href = form.getAttribute("data-danke") || "danke/";
+          var ziel = form.getAttribute("data-danke") || "danke/";
+          if (window.fbq) {
+            window.fbq("track", "Lead", { content_name: fname });
+            setTimeout(function () { window.location.href = ziel; }, 400);
+          } else {
+            window.location.href = ziel;
+          }
         })
         .catch(function (err) {
           track("fehler", { formular: fname, grund: (err && err.message) || "" });
