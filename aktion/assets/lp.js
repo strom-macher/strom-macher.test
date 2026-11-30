@@ -9,6 +9,28 @@
   var shownAt = Date.now();
   var params = new URLSearchParams(window.location.search);
 
+  /* ---------- 0. Messung ohne Cookies ----------
+     Zählt Schritte im Formular, damit wir sehen, wo Besucher aussteigen.
+     Gespeichert wird nur: Ereignis, Seite, Formular, Schritt und die Kampagne aus der Anzeige.
+     Keine Cookies, kein Speicher im Browser, keine IP, keine Formular-Inhalte. */
+  var VIEW_ID = Math.random().toString(36).slice(2, 10); // nur für diesen Seitenaufruf
+  function track(ev, extra) {
+    try {
+      var d = { track: ev, view: VIEW_ID, seite: location.pathname.slice(0, 60),
+                kampagne_ad: (params.get("utm_campaign") || "").slice(0, 40),
+                video: (params.get("utm_content") || "").slice(0, 40),
+                quelle: params.get("fbclid") ? "meta" : (params.get("utm_source") || "").slice(0, 20) };
+      if (extra) for (var k in extra) d[k] = String(extra[k]).slice(0, 40);
+      var body = JSON.stringify(d);
+      if (navigator.sendBeacon) navigator.sendBeacon(ANFRAGE_URL, new Blob([body], { type: "text/plain" }));
+      else fetch(ANFRAGE_URL, { method: "POST", body: body, keepalive: true });
+    } catch (e) { /* Messung darf nie stören */ }
+  }
+  track("seite");
+  document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
+    a.addEventListener("click", function () { track("telefon"); });
+  });
+
   /* ---------- 1. Ort aus ?ort= einsetzen (passend zur Anzeige) ---------- */
   var ort = (params.get("ort") || "").trim();
   var ortOk = /^[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß .\-]{1,39}$/.test(ort);
@@ -56,7 +78,10 @@
     var cur = 0;
     var busy = false;
 
+    var formName = formEl.getAttribute("data-kampagne") || "";
+    var seenSteps = {};
     function render(focus) {
+      if (!seenSteps[cur]) { seenSteps[cur] = 1; if (cur > 0) track("schritt", { formular: formName, schritt: cur + 1 }); }
       steps.forEach(function (s, i) {
         s.classList.toggle("active", i === cur);
         s.classList.remove("enter", "leave");
@@ -179,10 +204,16 @@
 
   forms.forEach(function (form) {
     var wizard = initWizard(form);
+    var started = false;
+    function onStart() { if (!started) { started = true; track("begonnen", { formular: form.getAttribute("data-kampagne") || "" }); } }
+    form.addEventListener("change", onStart);
+    form.addEventListener("input", onStart);
     if (!window.fetch) return;
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      if (!allValid(form)) { if (wizard) wizard.showInvalid(); else form.reportValidity(); return; }
+      var fname = form.getAttribute("data-kampagne") || "";
+      if (!allValid(form)) { track("unvollstaendig", { formular: fname }); if (wizard) wizard.showInvalid(); else form.reportValidity(); return; }
+      track("absenden", { formular: fname });
 
       var btn = form.querySelector('button[type="submit"]');
       var label = btn.textContent;
@@ -196,7 +227,7 @@
         leistung: v(form, "leistung"), nachricht: v(form, "nachricht"),
         eigentuemer: v(form, "eigentuemer"), dachart: v(form, "dachart"), verbrauch: v(form, "verbrauch"),
         ort_anzeige: ortOk ? ort : "", herkunft: herkunft(),
-        firma: v(form, "firma"), t: Date.now() - shownAt
+        firma: v(form, "hp_kz"), t: Date.now() - shownAt
       };
 
       fetch(ANFRAGE_URL, {
@@ -210,9 +241,11 @@
           });
         })
         .then(function () {
+          track("gesendet", { formular: fname });
           window.location.href = form.getAttribute("data-danke") || "danke/";
         })
         .catch(function (err) {
+          track("fehler", { formular: fname, grund: (err && err.message) || "" });
           btn.disabled = false;
           btn.textContent = label;
           setStatus(form, err.userMsg || ("Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal oder rufen Sie an: " + TEL), true);
