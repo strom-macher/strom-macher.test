@@ -252,6 +252,18 @@
     var el = form.querySelector('[name="' + name + '"]:checked') || form.querySelector('[name="' + name + '"]:not([type=radio])');
     return el ? String(el.value || "").trim() : "";
   }
+  /* Zusatzfragen (z. B. Speicher-Aktion): jede Gruppe mit data-info="Bezeichnung"
+     wird als eigene Zeile vor die Nachricht gestellt, damit sie in der App und in der Büro-Mail steht. */
+  function infoText(form) {
+    var lines = [];
+    form.querySelectorAll("[data-info]").forEach(function (g) {
+      var vals = Array.prototype.map.call(g.querySelectorAll("input:checked"), function (i) { return i.value; });
+      if (vals.length) lines.push(g.getAttribute("data-info") + ": " + vals.join(", "));
+    });
+    var msg = v(form, "nachricht");
+    if (!lines.length) return msg;
+    return lines.join("\n") + (msg ? "\n\n" + msg : "");
+  }
   function setStatus(form, msg, isError) {
     var el = form.querySelector(".form-status");
     if (!el) return;
@@ -281,7 +293,7 @@
       var data = {
         kampagne: form.getAttribute("data-kampagne") || "",
         name: v(form, "name"), telefon: v(form, "telefon"), email: v(form, "email"), plzort: v(form, "plzort"),
-        leistung: v(form, "leistung"), nachricht: v(form, "nachricht"),
+        leistung: v(form, "leistung"), nachricht: infoText(form),
         eigentuemer: v(form, "eigentuemer"), dachart: v(form, "dachart"), verbrauch: v(form, "verbrauch"),
         ort_anzeige: ortOk ? ort : "", herkunft: herkunft(),
         firma: v(form, "hp_kz"), t: Date.now() - shownAt

@@ -851,3 +851,10 @@ a { color: var(--azure-ink); }
 .consent-bar :focus-visible { outline-color: var(--focus-dark); }
 .footer nav button[data-cookie-settings] { background: none; border: 0; padding: 0; font: inherit; color: var(--on-dark); cursor: pointer; }
 .footer nav button[data-cookie-settings]:hover { text-decoration: underline; }
+
+/* ---------- Wunschtermin-Tage (Speicher-Aktion) ---------- */
+.week-label { margin: 18px 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-500); }
+.week-label:first-of-type { margin-top: 4px; }
+.choices.days { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.choices.days .choice span { flex-direction: column; justify-content: center; gap: 2px; min-height: 60px; padding: 8px 2px; text-align: center; font-size: 15px; line-height: 1.15; }
+.choices.days .choice span small { font-size: 12px; font-weight: 400; opacity: .75; }
