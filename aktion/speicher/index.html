@@ -4,19 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ratz-fatz Batterieaktion: Speicher nachrüsten | strom-macher</title>
-<meta name="description" content="Stromspeicher für Ihre bestehende PV-Anlage nachrüsten. Montage in KW 7 und 8 (15. bis 26. Februar 2027). Fixpreis-Angebot innerhalb eines Werktags.">
+<meta name="description" content="Stromspeicher für Ihre bestehende PV-Anlage nachrüsten. Montage in KW 7 und 8 (15. bis 26. Februar 2027). Angebot mit Fixpreis, eigenes Team aus Mödling.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0E1116">
 <meta property="og:title" content="Ratz-fatz Batterieaktion | strom-macher">
 <meta property="og:description" content="Speicher nachrüsten in KW 7 und 8. Fronius, BYD, Huawei, Sigen. Eigenes Team aus Mödling.">
-<meta property="og:image" content="https://www.strom-macher.at/aktion/speicher/img/hero-1080.jpg">
+<meta property="og:image" content="https://www.strom-macher.at/aktion/speicher/img/reserva-1600.jpg">
 <meta property="og:url" content="https://www.strom-macher.at/aktion/speicher/">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/outfit-700.woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero-1080.jpg" imagesrcset="img/hero-540.jpg 540w, img/hero-1080.jpg 1080w" imagesizes="100vw">
+<link rel="preload" as="image" href="img/reserva-1600.jpg" imagesrcset="img/reserva-800.jpg 800w, img/reserva-1600.jpg 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="../assets/lp.css?v=20261203">
 <script>document.documentElement.classList.add("js");</script>
+<style>
+  /* Nur Batterieaktion: Foto im Einstieg sichtbar statt abgedunkelt, Galerie mit Hochformat-Fotos */
+  .hero-plain::after { display: none; }
+  .hero-shot { margin: 28px auto 4px; max-width: 720px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); }
+  .hero-shot img { display: block; width: 100%; height: auto; }
+  .gallery.tall { max-width: 860px; align-items: start; }
+  .gallery.tall img { aspect-ratio: auto; height: auto; }
+</style>
 <!--
   Landing Page „Ratz-fatz Batterieaktion“ (Speicher nachrüsten, Montage KW 7 + 8 / 15.–26.02.2027). Ansprache „Sie“.
   Keine Förderbeträge nennen, solange nichts beschlossen ist. Preise erst eintragen, wenn Fabian sie festlegt.
@@ -53,18 +61,18 @@
 <main id="main">
 
   <!-- Hero -->
-  <section class="hero">
-    <div class="hero-media">
-      <img src="img/hero-1080.jpg"
-           srcset="img/hero-540.jpg 540w, img/hero-1080.jpg 1080w"
-           sizes="100vw" width="1080" height="780"
-           alt="Neu montierter Fronius-Reserva-Stromspeicher neben dem Wechselrichter im Keller"
-           fetchpriority="high">
-    </div>
+  <section class="hero hero-plain">
     <div class="wrap">
       <p class="eyebrow">Ratz-fatz Batterieaktion</p>
       <h1>Den Sonnenstrom<br>auch am Abend nutzen.</h1>
-      <p class="lede">Wir haben zwei Wochen nur für Stromspeicher reserviert: Montage in KW 7 und 8, vom 15. bis 26. Februar 2027. Sie wählen Wechselrichter, Speicher und Wunschtag. Wir schicken ein Fixpreis-Angebot innerhalb eines Werktags.</p>
+      <p class="lede">Wir haben zwei Wochen nur für Stromspeicher reserviert: Montage in KW 7 und 8, vom 15. bis 26. Februar 2027. Sie wählen Wechselrichter, Speicher und Wunschtag.</p>
+      <figure class="hero-shot">
+        <img src="img/reserva-1600.jpg"
+             srcset="img/reserva-800.jpg 800w, img/reserva-1600.jpg 1600w"
+             sizes="(max-width: 760px) 100vw, 720px" width="1600" height="1066"
+             alt="Fronius-Reserva-Stromspeicher mit grüner Statusanzeige neben dem Verteiler"
+             fetchpriority="high">
+      </figure>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#anfrage">Termin sichern</a>
         <a class="btn btn-light" href="tel:+436641109721">+43 664 11 09 721</a>
@@ -102,7 +110,7 @@
                 <label class="choice"><input type="radio" name="wechselrichter" value="Huawei"><span>Huawei</span></label>
                 <label class="choice"><input type="radio" name="wechselrichter" value="SMA"><span>SMA</span></label>
                 <label class="choice"><input type="radio" name="wechselrichter" value="SolarEdge"><span>SolarEdge</span></label>
-                <label class="choice"><input type="radio" name="wechselrichter" value="Kostal"><span>Kostal</span></label>
+                <label class="choice"><input type="radio" name="wechselrichter" value="Sigen"><span>Sigen</span></label>
                 <label class="choice"><input type="radio" name="wechselrichter" value="Anderer / weiß nicht"><span>Anderer / weiß nicht</span></label>
               </div>
             </fieldset>
@@ -222,6 +230,25 @@
           <div class="icon icon-red" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
           <div><h3>Eigenes Team aus Mödling</h3><p>Keine Subfirmen. Wer Sie berät, schließt auch den Speicher an.</p></div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="referenzen">
+    <div class="wrap">
+      <p class="kicker reveal">Aus unseren Projekten</p>
+      <h2 class="reveal">So sehen unsere Speicher aus.</h2>
+      <p class="section-intro reveal">Echte Projekte aus der Region, keine Symbolbilder.</p>
+
+      <div class="gallery tall">
+        <figure class="reveal">
+          <img src="img/byd-turm-900.jpg" srcset="img/byd-turm-500.jpg 500w, img/byd-turm-900.jpg 900w" sizes="(max-width: 680px) 100vw, 50vw" width="900" height="1600" alt="BYD-Batterieturm aus acht Modulen im Gewölbekeller, vom Boden bis zur Decke" loading="lazy">
+          <figcaption><b>BYD-Batterieturm</b>, bis zur Decke</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="img/reserva-mantel-900.jpg" srcset="img/reserva-mantel-500.jpg 500w, img/reserva-mantel-900.jpg 900w" sizes="(max-width: 680px) 100vw, 50vw" width="900" height="1200" alt="Fronius-Reserva-Speicher in einem selbst gebauten, gedämmten Gehäuse neben dem Fronius-Symo-Wechselrichter in einer Garage" loading="lazy">
+          <figcaption><b>Fronius Reserva im Wintermantel</b>: unser selbst gebautes, gedämmtes Gehäuse für kalte Garagen</figcaption>
+        </figure>
       </div>
     </div>
   </section>
