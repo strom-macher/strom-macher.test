@@ -36,13 +36,12 @@
 <meta property="og:locale" content="de_AT" />
 <meta name="twitter:card" content="summary_large_image" />
 
+<link rel="stylesheet" href="karte/karte.css" />
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png" />
 <link rel="stylesheet" href="styles.css" />
-<link rel="preload" as="image" href="assets/haus-pv-referenz.webp" type="image/webp" fetchpriority="high" />
-
 <script type="application/ld+json">
 {
   "@context":"https://schema.org","@type":"ElectricalContractor","name":"strom-macher","legalName":"km-motion GmbH",
@@ -89,18 +88,11 @@
           <a class="btn btn-ghost" href="tel:+436641109721">Störung? +43 664 11 09 721</a>
         </div>
       </div>
-      <div class="hero-photo">
-        <picture><source type="image/webp" srcset="assets/haus-pv-referenz.webp" /><img src="assets/haus-pv-referenz.jpg" alt="PV-Anlage an Dach und Fassade eines Wohnhauses aus der Vogelperspektive" width="960" height="540" fetchpriority="high" decoding="async" /></picture>
+      <div class="hero-map">
+        <div id="smkarte" class="smk" data-look="papier" data-src="karte/" role="region" aria-label="Karte unserer Anlagen">
+          <picture><source media="(max-width:760px)" srcset="karte/poster-handy.webp" /><img class="smk-poster" src="karte/poster.webp" alt="Karte mit unseren Photovoltaik-Anlagen rund um Mödling" width="819" height="994" fetchpriority="high" decoding="async" /></picture>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="wrap facts">
-    <div class="facts-grid">
-      <div class="fact"><b>Hotline</b><span>Nimmt eure Meldung jederzeit auf. Rückmeldung am nächsten Tag ab 7:00 Uhr.</span></div>
-      <div class="fact"><b>40 km</b><span>Bezirke Mödling, Baden, Wien, St. Pölten und Umgebung.</span></div>
-      <div class="fact"><b>1 Nummer</b><span>Derselbe Ansprechpartner von der Beratung bis zur Abnahme.</span></div>
-      <div class="fact"><b>Doku</b><span>Prüfbericht, Schaltplan und Datenblätter zu jedem Projekt. Digital.</span></div>
     </div>
   </section>
 
@@ -111,6 +103,16 @@
         <h2>Ein Betrieb für den Bestand und für das, was dazukommt.</h2>
       </div>
       <p class="lead">Die meisten Betriebe machen entweder Elektroinstallation oder Photovoltaik. Wir machen beides, weil das eine ohne das andere selten funktioniert. Ihr braucht keinen zweiten Termin und keine Diskussion darüber, wer für welche Klemme zuständig ist.</p>
+    </div>
+
+    <div class="pick" aria-labelledby="pick-sparten">
+      <p class="pick-title" id="pick-sparten">Unsere drei Sparten</p>
+      <div class="pills">
+        <button class="pill pill-green" type="button" data-i="0"><span class="n">1</span>Photovoltaik</button>
+        <button class="pill pill-azure" type="button" data-i="1"><span class="n">2</span>Verteiler</button>
+        <button class="pill pill-amber" type="button" data-i="2"><span class="n">3</span>Hauselektrik</button>
+      </div>
+      <p class="pick-hint">Tippt auf eine Sparte.</p>
     </div>
 
     <div class="services">
@@ -194,8 +196,19 @@
       </div>
     </div>
 
+    <div class="folders">
+      <button class="folder folder-green" type="button" data-p="p-pv" aria-label="Referenzen Photovoltaik: 4 Bilder ansehen"><span class="fgrid"><img src="assets/haus-pv-referenz.webp" alt="" loading="lazy" decoding="async" width="120" height="90" /><img src="assets/ref-einfamilienhaus.webp" alt="" loading="lazy" decoding="async" width="120" height="90" /><img src="assets/ref-flachdach.webp" alt="" loading="lazy" decoding="async" width="120" height="90" /><img src="assets/ref-fassade.webp" alt="" loading="lazy" decoding="async" width="120" height="90" /></span><span class="fl">Photovoltaik</span></button>
+      <button class="folder folder-azure" type="button" data-p="p-azure" aria-label="Referenzen Verteiler: 3 Bilder ansehen"><span class="fgrid"><img src="assets/ref-verteiler-vorher.webp" alt="" loading="lazy" decoding="async" width="120" height="90" /><img src="assets/ref-verteiler-nachher.webp" alt="" loading="lazy" decoding="async" width="120" height="90" /><img src="assets/ref-sicherungen-grossanlage.webp" alt="" loading="lazy" decoding="async" width="120" height="90" /><i></i></span><span class="fl">Verteiler</span></button>
+      <button class="folder folder-amber" type="button" data-p="p-amber" aria-label="Referenzen Störungen: 3 Bilder ansehen"><span class="fgrid"><img src="assets/ref-stoerung-platinenbrand.webp" alt="" loading="lazy" decoding="async" width="120" height="90" /><img src="assets/ref-stoerung-nager.webp" alt="" loading="lazy" decoding="async" width="120" height="90" /><img src="assets/ref-stoerung-kabel-angebohrt.webp" alt="" loading="lazy" decoding="async" width="120" height="90" /><i></i></span><span class="fl">Störungen</span></button>
+    </div>
+    <p class="pick-hint folder-hint">Tippt auf einen Ordner.</p>
+
     <div class="panel-projects" id="p-pv" role="tabpanel" aria-labelledby="tab-pv">
       <div class="cards">
+        <article class="card">
+          <picture><source type="image/webp" srcset="assets/haus-pv-referenz.webp" /><img src="assets/haus-pv-referenz.jpg" alt="PV-Anlage an Dach und Fassade eines Wohnhauses aus der Vogelperspektive" width="960" height="540" loading="lazy" decoding="async" /></picture>
+          <div class="card-meta"><span class="card-kicker kicker-green">Einfamilienhaus · Dach &amp; Fassade</span></div>
+        </article>
         <article class="card">
           <picture><source type="image/webp" srcset="assets/ref-einfamilienhaus.webp" /><img src="assets/ref-einfamilienhaus.jpg" alt="PV-Anlage auf einem Einfamilienhaus aus der Vogelperspektive" width="1400" height="788" loading="lazy" decoding="async" /></picture>
           <div class="card-meta"><span class="card-kicker kicker-green">Einfamilienhaus · Dachstein</span></div>
@@ -374,6 +387,9 @@
 </style>
 
 <script src="script.js" defer></script>
+<script src="karte/d3.min.js" defer></script>
+<script src="karte/karte.js" defer></script>
+<script src="widgets.js" defer></script>
 <script>
 (function(){
   var KEY='sm_cookie_consent';
