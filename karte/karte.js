@@ -16,15 +16,16 @@ let look='papier';try{look=localStorage.getItem('sm_karte_look')||'papier'}catch
 EL.classList.add('smk');EL.dataset.look=look;
 
 EL.insertAdjacentHTML('beforeend',`
-<svg class="smk-svg" role="img" aria-label="Karte mit Anlagen von strom-macher zwischen Wien und Baden">
+<svg class="smk-base" aria-hidden="true">
  <defs>
   <pattern id="smk-pw" patternUnits="userSpaceOnUse" width="84" height="72"><g fill="none" stroke="var(--m-waldm)" stroke-width="5" stroke-linecap="round"><path d="M10 30a12 12 0 0 1 24 0"/><path d="M52 66a12 12 0 0 1 24 0"/><path d="M60 22l8-16 8 16"/><path d="M14 66l7-14 7 14"/></g></pattern>
   <pattern id="smk-pv" patternUnits="userSpaceOnUse" width="40" height="28"><g fill="var(--m-weinm)"><circle cx="6" cy="6" r="3.4"/><circle cx="26" cy="6" r="3.4"/><circle cx="16" cy="20" r="3.4"/><circle cx="36" cy="20" r="3.4"/></g></pattern>
   <pattern id="smk-pa" patternUnits="userSpaceOnUse" width="60" height="24"><path d="M0 12h26M34 12h26" stroke="var(--m-wasserm)" stroke-width="3"/></pattern>
  </defs>
  <rect width="100%" height="100%" fill="var(--bg)"/><g class="smk-world"></g>
- <g><g class="smk-lms"></g><g class="smk-labs"></g><g class="smk-pins"></g></g>
 </svg>
+<div class="smk-hit"></div>
+<svg class="smk-ov" role="img" aria-label="Karte mit Anlagen von strom-macher zwischen Wien und Baden"><g class="smk-lms"></g><g class="smk-labs"></g><g class="smk-pins"></g></svg>
 <div class="smk-load">Karte wird geladen …</div>
 <div class="smk-p smk-hint" aria-hidden="true">${touch?'Mit zwei Fingern bewegen, oder Vollbild':'Strg + Mausrad zum Zoomen, oder Vollbild'}</div>
 <div class="smk-gest" aria-hidden="true"><div class="g-hand"><span class="g-d g-d1"></span><span class="g-d g-d2"></span><svg viewBox="0 0 64 80" width="64" height="80"><path d="M22 30V10c0-3 2.2-5 5-5s5 2 5 5v16-6c0-3 2.2-5 5-5s5 2 5 5v8-4c0-3 2.2-5 5-5s5 2 5 5v22c0 12-8 22-20 22h-4c-6 0-11-3-14-8L4 45c-2-3 0-7 3.5-7 1.6 0 3 .7 4 2l10.5 13z"/></svg></div><p>${touch?'Probiert’s aus: mit zwei Fingern zoomen, Nadeln antippen':'Probiert’s aus: Karte ziehen, Nadeln anklicken'}</p></div>
@@ -40,9 +41,11 @@ EL.insertAdjacentHTML('beforeend',`
 <div class="smk-p smk-inset smk-f"></div>
 <button type="button" class="smk-p smk-more smk-f"></button>
 <div class="smk-p smk-zb smk-f"><button type="button" class="zi" aria-label="Hineinzoomen">+</button><button type="button" class="zo" aria-label="Herauszoomen">−</button></div>
+<button type="button" class="smk-tag" aria-label="Unsere Anlagen auf der Karte – Vollbild öffnen">Unsere Anlagen auf der Karte<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 3 11M3 5v6h6"/></svg></button>
 <div class="smk-attr"><span class="lg">Kartendaten © OpenStreetMap-Mitwirkende (ODbL) · © Österreichisches Adressregister, Stichtagsdaten vom 01.10.2026</span><span class="sh">© OpenStreetMap · © BEV Adressregister</span></div>`);
 
-const svg=d3.select(EL.querySelector('.smk-svg')),world=d3.select(EL.querySelector('.smk-world'));
+const svg=d3.select(EL.querySelector('.smk-hit')),world=d3.select(EL.querySelector('.smk-world'));
+const LAY=[EL.querySelector('.smk-base'),EL.querySelector('.smk-ov')],OS=.3;
 let D,B,W,H,R,SITES,inArea=[],F={pv:true,bat:true,netz:true,y:'alle'};
 const P=(lat,lon)=>[(lon-16.27)*R.kx-R.x0,(R.lat0-lat)*R.ky-R.y0];
 const YR=[['alle','Alle Jahre'],['2023','bis 2023'],['2024','2024'],['2025','2025'],['2026','2026']];
@@ -108,7 +111,7 @@ function start(){
  function updTiles(t){
   const kr=t.k/KREF,on=kr>=1.25;gTA.style.display=gTL.style.display=on?'':'none';gBld.style.display=kr>=1.9?'':'none';
   if(!on)return;
-  const i0=Math.floor(t.invertX(0)/TS),i1=Math.floor(t.invertX(sw)/TS),j0=Math.floor(t.invertY(0)/TS),j1=Math.floor(t.invertY(sh)/TS),want=new Set();
+  const i0=Math.floor(t.invertX(-sw*OS)/TS),i1=Math.floor(t.invertX(sw*(1+OS))/TS),j0=Math.floor(t.invertY(-sh*OS)/TS),j1=Math.floor(t.invertY(sh*(1+OS))/TS),want=new Set();
   for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const id=i+'_'+j;if(!TSET.has(id))continue;want.add(id);
    if(!TL[id]){TL[id]='lädt';fetch(`${BASE}tiles/t${i}_${j}.json`).then(r=>r.json()).then(d=>{const h=tileHTML(id,d);
     gTA.insertAdjacentHTML('beforeend',h.a);gBld.insertAdjacentHTML('beforeend',h.b);gTL.insertAdjacentHTML('beforeend',h.l);
@@ -140,22 +143,27 @@ function start(){
    if(e.type==='wheel'){if(e.ctrlKey||e.metaKey)return true;hint();return false}
    if(e.type.startsWith('touch')){if(e.touches&&e.touches.length>1)return true;return false}
    return true})
-  .on('zoom',ev=>frame(ev.transform));
- let T=d3.zoomIdentity,lastQ=null,lastPQ=null,lastLQ=null,raf=0,ht=0;
+  .on('zoom',ev=>live(ev.transform)).on('end',ev=>settle(ev.transform));
+ let T=d3.zoomIdentity,R=d3.zoomIdentity,lastQ=null,lastPQ=null,lastLQ=null,raf=0,ht=0,stT=0,T0=null;
+ // Während der Geste nur die fertig gezeichneten Ebenen verschieben (GPU), neu zeichnen erst danach
+ function live(t){T=t;if(!T0){frame(t);return}const s=t.k/T0.k,dx=t.x-T0.x*s,dy=t.y-T0.y*s;
+  const tr=`translate(${dx}px,${dy}px) scale(${s})`;LAY.forEach(l=>l.style.transform=tr);clearTimeout(stT);stT=setTimeout(()=>settle(T),220)}
+ function settle(t){clearTimeout(stT);frame(t||T)}
  function hint(){const h=$('.smk-hint');h.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>h.classList.remove('on'),1400)}
- if(touch)EL.querySelector('.smk-svg').addEventListener('touchmove',e=>{if(!isFull()&&e.touches.length===1)hint()},{passive:true});
+ if(touch)EL.querySelector('.smk-hit').addEventListener('touchmove',e=>{if(!isFull()&&e.touches.length===1)hint()},{passive:true});
  function frame(t){
-  T=t;world.attr('transform',t);
-  const kr=t.k/KREF;svg.node().style.setProperty('--s',Math.min(2.3,Math.max(.7,Math.pow(kr,.42))).toFixed(3));
+  T=t;T0=t;const ox=sw*OS,oy=sh*OS,LW=sw*(1+2*OS),LH=sh*(1+2*OS);R=d3.zoomIdentity.translate(t.x+ox,t.y+oy).scale(t.k);
+  LAY.forEach(l=>l.style.transform='');world.attr('transform',R);
+  const kr=t.k/KREF;EL.style.setProperty('--s',Math.min(2.3,Math.max(.7,Math.pow(kr,.42))).toFixed(3));
   const pq=Math.floor(Math.log2(kr));if(pq!==lastPQ){lastPQ=pq;const f=1/Math.pow(2,pq);['smk-pw','smk-pv','smk-pa'].forEach(id=>document.getElementById(id).setAttribute('patternTransform',`scale(${f})`))}
   const lq=Math.round(Math.log2(t.k)*4);if(lq!==lastLQ){lastLQ=lq;chooseLabels(t)}
-  labOn.forEach(i=>labEls[i].setAttribute('transform',`translate(${t.applyX(LB[i].x)},${t.applyY(LB[i].y)})`));
+  labOn.forEach(i=>labEls[i].setAttribute('transform',`translate(${R.applyX(LB[i].x)},${R.applyY(LB[i].y)})`));
   const ls=Math.min(5.2,Math.max(1.6,2.5*Math.pow(kr,.55))),boxes=[];
-  lmList.forEach((l,i)=>{const e=lmEls[i],v=l.sym.vb,X=t.applyX(l.x),Y=t.applyY(l.y),b=[X+v[0]*ls,Y-v[3]*ls,X+(v[0]+v[2])*ls,Y+20];
-   const on=X>-200&&X<sw+200&&Y>-200&&Y<sh+300&&!(l.p>=3&&kr<2.4)&&!(l.p>=2&&kr<.7)&&!boxes.some(o=>b[0]<o[2]-6&&b[2]>o[0]+6&&b[1]<o[3]-6&&b[3]>o[1]+6);
+  lmList.forEach((l,i)=>{const e=lmEls[i],v=l.sym.vb,X=R.applyX(l.x),Y=R.applyY(l.y),b=[X+v[0]*ls,Y-v[3]*ls,X+(v[0]+v[2])*ls,Y+20];
+   const on=X>-150&&X<LW+150&&Y>-150&&Y<LH+250&&!(l.p>=3&&kr<2.4)&&!(l.p>=2&&kr<.7)&&!boxes.some(o=>b[0]<o[2]-6&&b[2]>o[0]+6&&b[1]<o[3]-6&&b[3]>o[1]+6);
    e.style.display=on?'':'none';if(!on)return;boxes.push(b);e.setAttribute('transform',`translate(${X},${Y})`);e.firstChild.setAttribute('transform',`scale(${ls})`);e.lastChild.style.display=kr>.9?'':'none'});
   const q=Math.round(Math.log2(t.k)*2);if(q!==lastQ){lastQ=q;rebuildPins()}else placePins();
-  cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>updTiles(T));
+  updTiles(t);
  }
  // Nadeln
  let groups=[],pinEls=[],sel=null;
@@ -175,7 +183,7 @@ function start(){
    return `<g class="pin${sel===s?' on':''}" data-g="${i}" role="button" tabindex="0" aria-label="${esc(TY[s.t].l)} in ${esc(s.ort)}"><ellipse class="sh" rx="7" ry="2.6"/><path class="dr" fill="${TY[s.t].c}" d="M0 0C-3 -6 -12 -13 -12 -23a12 12 0 0 1 24 0c0 10 -9 17 -12 23z"/><circle cy="-23" r="8.4" fill="var(--pinin)"/><g class="ic">${icon(s.t)}</g></g>`}).join('');
   pinEls=[...EL.querySelectorAll('.smk-pins > g')];placePins();
  }
- function placePins(){groups.forEach((g,i)=>pinEls[i]?.setAttribute('transform',`translate(${T.applyX(g.x)},${T.applyY(g.y)})`))}
+ function placePins(){groups.forEach((g,i)=>pinEls[i]?.setAttribute('transform',`translate(${R.applyX(g.x)},${R.applyY(g.y)})`))}
  function zoomTo(pts,maxKa=8){
   const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const k=Math.max(cover(),Math.min(KREF*maxKa,KMAX,.7*Math.min(sw/Math.max(x1-x0,60),sh/Math.max(y1-y0,60))));
@@ -194,15 +202,15 @@ function start(){
  }
  addEventListener('popstate',()=>{if(isFull())setFull(false,false)});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&isFull())setFull(false)});
- $('.smk-open').addEventListener('click',()=>setFull(true));
+ $('.smk-open').addEventListener('click',()=>setFull(true));$('.smk-tag').addEventListener('click',()=>setFull(true));
  $('.smk-x').addEventListener('click',()=>setFull(false));
  function act(e){
   const c=e.target.closest('.cl');if(c){const g=groups[+c.dataset.g];if(!isFull())setFull(true);zoomTo(g.m,Math.max(T.k/KREF*2.2,3));return}
   const p=e.target.closest('.pin');if(p){sel=groups[+p.dataset.g].m[0];if(!isFull())setFull(true);showCard(sel);rebuildPins();return}
   const l=e.target.closest('.lm');if(l){if(!isFull())setFull(true);showLm(lmList[+l.dataset.i])}
  }
- EL.querySelector('.smk-svg').addEventListener('click',act);
- EL.querySelector('.smk-svg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
+ EL.querySelector('.smk-ov').addEventListener('click',act);
+ EL.querySelector('.smk-ov').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
  function openCard(html){const c=$('.smk-card');c.hidden=false;EL.classList.add('open');c.innerHTML='<button class="x" type="button" aria-label="Schließen">×</button>'+html}
  function showLm(l){
   const near=SITES.filter(s=>s.near===l.n);

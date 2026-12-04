@@ -12,9 +12,12 @@ html.smk-lock,html.smk-lock body{overflow:hidden}
 .smk[data-look=nacht]{--bg:#0E1116;--panel:#161B23;--ink:#FCFBF8;--ink2:#9AA3AD;--line:rgba(252,251,248,.14);--pv:#4FCB7C;--bat:#2E9E5B;--netz:#4FA9DE;--sel:#F2604F;--pinln:#0E1116;--pinin:#FCFBF8;--halo:#0E1116;
  --m-wohn:#151A22;--m-wiese:#121813;--m-park:#13201A;--m-wald:#111A15;--m-waldm:rgba(79,203,124,.22);--m-wein:#17150F;--m-weinm:rgba(255,201,77,.18);--m-fried:#141914;--m-wasser:#0D2232;--m-wasserm:rgba(79,169,222,.25);
  --m-bld:#1E252F;--m-bldl:rgba(252,251,248,.10);--m-cas:#3A4350;--m-core:#1C222B;--m-min:rgba(252,251,248,.20);--m-trk:rgba(252,251,248,.12);--m-rail:#59636F;--m-bach:#24597D;--m-gr:rgba(252,251,248,.22);--lab:#E9E4D8;--lab2:#9AA3AD}
-.smk-svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
-.smk.full .smk-svg{touch-action:none}
-.smk-svg:active{cursor:grabbing}
+/* Zwei Ebenen mit 30 % Überstand: während einer Geste nur per GPU verschoben, danach neu gezeichnet */
+.smk-base,.smk-ov{position:absolute;left:-30%;top:-30%;width:160%;height:160%;display:block;transform-origin:18.75% 18.75%;will-change:transform;pointer-events:none}
+.smk-ov .pin,.smk-ov .cl,.smk-ov .lm{pointer-events:auto}
+.smk-hit{position:absolute;inset:0;cursor:grab;touch-action:pan-y}
+.smk.full .smk-hit{touch-action:none}
+.smk-hit:active{cursor:grabbing}
 .smk .ln{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
 .smk .bld{fill:var(--m-bld);stroke:var(--m-bldl);stroke-width:.6px;vector-effect:non-scaling-stroke}
 .smk .lab{font:400 12px var(--t);fill:var(--lab);paint-order:stroke;stroke:var(--halo);stroke-width:3.5px;stroke-linejoin:round;text-anchor:middle;pointer-events:none}
@@ -40,7 +43,7 @@ html.smk-lock,html.smk-lock body{overflow:hidden}
 .smk-bar .s b{font:700 15px var(--o);color:var(--ink)}
 .smk-bar .h{flex-basis:100%;font-size:12px}
 .smk-open{border:0;border-radius:10px;background:var(--ink);color:var(--panel)!important;font:700 14px var(--o)!important;padding:0 14px;height:44px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
-.smk-hint{left:50%;top:14px;transform:translateX(-50%);padding:8px 14px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
+.smk-hint{left:50%;top:50%;transform:translate(-50%,-50%);padding:8px 14px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
 .smk-hint.on{opacity:1}
 .smk.full .smk-bar,.smk.full .smk-hint{display:none}
 .smk:not(.full) .smk-f{display:none!important}
@@ -134,3 +137,9 @@ html.smk-lock,html.smk-lock body{overflow:hidden}
 @media (hover:hover){.g-d2{display:none}.g-d1{animation:none;opacity:.9}}
 @media (max-width:760px){.smk.open .smk-x{display:none}}
 @media (prefers-reduced-motion:reduce){.g-hand,.g-d{animation:none}.g-d{opacity:1}}
+
+/* Rote Hinweis-Bubble im Fenster */
+.smk-tag{position:absolute;top:38px;right:8px;z-index:3;display:inline-flex;align-items:center;gap:7px;border:0;border-radius:99px;background:#DC3E2C;color:#fff!important;font:700 14px/1 var(--o)!important;padding:10px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(14,17,22,.18)}
+.smk-tag:hover{background:#B32A1B}
+.smk-tag:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.smk.full .smk-tag{display:none}
