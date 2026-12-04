@@ -101,12 +101,13 @@ html.smk-lock,html.smk-lock body{overflow:hidden}
  .smk-head h2{font-size:22px;margin:0 0 4px}.smk-head .lead{display:none}
  .smk-stats{gap:14px;margin-bottom:8px}.smk-stats b{font-size:19px}
  .smk-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.smk-chip{flex:none}
- .smk-top{top:auto;bottom:calc(40px + env(safe-area-inset-bottom,0px));left:max(16px,env(safe-area-inset-left,0px));right:auto}.smk-top small{display:none}
- .smk-inset{display:none;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:3}
+ .smk-inset{display:none;bottom:calc(108px + env(safe-area-inset-bottom,0px));z-index:3}
  .smk.ins .smk-inset{display:block}
- .smk.full .smk-more{display:block;right:76px;bottom:calc(40px + env(safe-area-inset-bottom,0px));font:700 13px var(--o);padding:0 14px;height:44px;cursor:pointer}
- .smk.open .smk-zb,.smk.open .smk-attr,.smk.open .smk-more,.smk.open .smk-head{display:none}
- .smk-card{top:auto;left:0;right:0;bottom:0;width:auto;max-height:58%;border-radius:16px 16px 0 0;padding:16px max(18px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px))}
+ .smk.full .smk-more{display:block;left:max(16px,env(safe-area-inset-left,0px));right:auto;bottom:calc(52px + env(safe-area-inset-bottom,0px));font:700 13px var(--o);padding:0 14px;height:44px;cursor:pointer}
+ .smk.full .smk-zb{bottom:calc(52px + env(safe-area-inset-bottom,0px))}
+ .smk.full .smk-attr{left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:none;font-size:10px;line-height:1.35;padding:4px 8px}
+ .smk.open .smk-zb,.smk.open .smk-attr,.smk.open .smk-more{display:none}
+ .smk-card{top:auto;left:0;right:0;bottom:0;width:auto;max-height:min(58%,calc(100% - var(--hb,300px) - 10px));border-radius:16px 16px 0 0;padding:16px max(18px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px))}
  .smk-bar .h{display:block}
 }
 @media (prefers-reduced-motion:reduce){.smk-poster,.smk-hint{transition:none}}
@@ -135,7 +136,6 @@ html.smk-lock,html.smk-lock body{overflow:hidden}
 @keyframes g-d1{0%,10%{transform:none;opacity:0}20%{opacity:1}45%{transform:translate(-14px,-10px);opacity:1}60%,100%{transform:translate(-14px,-10px);opacity:0}}
 @keyframes g-d2{0%,10%{transform:none;opacity:0}20%{opacity:1}45%{transform:translate(14px,10px);opacity:1}60%,100%{transform:translate(14px,10px);opacity:0}}
 @media (hover:hover){.g-d2{display:none}.g-d1{animation:none;opacity:.9}}
-@media (max-width:760px){.smk.open .smk-x{display:none}}
 @media (prefers-reduced-motion:reduce){.g-hand,.g-d{animation:none}.g-d{opacity:1}}
 
 /* Rote Hinweis-Bubble im Fenster */

@@ -12,7 +12,7 @@ const TY={pv:{l:'Photovoltaik',c:'var(--pv)'},bat:{l:'Speicher',c:'var(--bat)'},
 const ELB={pv:'Photovoltaik-Anlage',pv_erw:'PV-Erweiterung',bat:'Speicher nachgerüstet',netz:'Netzanschluss & Anmeldung'};
 const touch=matchMedia('(hover:none)').matches;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let look='papier';try{look=localStorage.getItem('sm_karte_look')||'papier'}catch(e){}
+const look='papier';
 EL.classList.add('smk');EL.dataset.look=look;
 
 EL.insertAdjacentHTML('beforeend',`
@@ -35,7 +35,6 @@ EL.insertAdjacentHTML('beforeend',`
  <p class="lead">Jede Nadel ist eine Anlage von uns. Der Standort ist absichtlich nur ungefähr. Tippt drauf für die technischen Daten.</p>
  <div class="smk-stats"></div><div class="smk-chips"></div><div class="smk-chips smk-yrs"></div>
 </section>
-<div class="smk-p smk-top smk-f"><small>Look</small><div class="smk-seg"><button type="button" data-l="papier">Papier</button><button type="button" data-l="nacht">Nacht</button></div></div>
 <button type="button" class="smk-p smk-x smk-f">Verkleinern ✕</button>
 <aside class="smk-p smk-card smk-f" hidden aria-live="polite"></aside>
 <div class="smk-p smk-inset smk-f"></div>
@@ -51,9 +50,6 @@ const P=(lat,lon)=>[(lon-16.27)*R.kx-R.x0,(R.lat0-lat)*R.ky-R.y0];
 const YR=[['alle','Alle Jahre'],['2023','bis 2023'],['2024','2024'],['2025','2025'],['2026','2026']];
 const match=s=>(F.pv&&s.has.pv||F.bat&&s.has.bat||F.netz&&s.has.netz)&&(F.y==='alle'||s.years.some(y=>F.y==='2023'?y<=2023:y==+F.y));
 
-function setLook(l){look=l;EL.dataset.look=l;EL.querySelectorAll('.smk-seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('sm_karte_look',l)}catch(e){}}
-setLook(look);
-EL.querySelector('.smk-seg').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)setLook(b.dataset.l)});
 
 Promise.all([fetch(BASE+'data.json').then(r=>r.json()),fetch(BASE+'overview.json').then(r=>r.json())]).then(([d,b])=>{D=d;B=b;W=b.w;H=b.h;R=b.ref;start()})
  .catch(()=>{$('.smk-load').textContent='Karte konnte nicht geladen werden.'});
@@ -149,7 +145,7 @@ function start(){
  function live(t){T=t;if(!T0){frame(t);return}const s=t.k/T0.k,dx=t.x-T0.x*s,dy=t.y-T0.y*s;
   const tr=`translate(${dx}px,${dy}px) scale(${s})`;LAY.forEach(l=>l.style.transform=tr);clearTimeout(stT);stT=setTimeout(()=>settle(T),220)}
  function settle(t){clearTimeout(stT);frame(t||T)}
- function hint(){const h=$('.smk-hint');h.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>h.classList.remove('on'),1400)}
+ let hinted=false;function hint(){if(hinted)return;hinted=true;const h=$('.smk-hint');h.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>h.classList.remove('on'),2200)}
  if(touch)EL.querySelector('.smk-hit').addEventListener('touchmove',e=>{if(!isFull()&&e.touches.length===1)hint()},{passive:true});
  function frame(t){
   T=t;T0=t;const ox=sw*OS,oy=sh*OS,LW=sw*(1+2*OS),LH=sh*(1+2*OS);R=d3.zoomIdentity.translate(t.x+ox,t.y+oy).scale(t.k);
@@ -211,7 +207,8 @@ function start(){
  }
  EL.querySelector('.smk-ov').addEventListener('click',act);
  EL.querySelector('.smk-ov').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
- function openCard(html){const c=$('.smk-card');c.hidden=false;EL.classList.add('open');c.innerHTML='<button class="x" type="button" aria-label="Schließen">×</button>'+html}
+ function fitCard(){const h=$('.smk-head').getBoundingClientRect(),e=EL.getBoundingClientRect();EL.style.setProperty('--hb',Math.round(h.bottom-e.top)+'px')}
+ function openCard(html){const c=$('.smk-card');c.hidden=false;EL.classList.add('open');fitCard();c.innerHTML='<button class="x" type="button" aria-label="Schließen">×</button>'+html}
  function showLm(l){
   const near=SITES.filter(s=>s.near===l.n);
   openCard(`<div class="tag">Wahrzeichen</div><h3>${esc(l.n)}</h3><p class="near">${near.length?`${near.length} ${near.length===1?'Anlage':'Anlagen'} von uns in der Nähe.`:'Hier haben wir noch nichts gebaut. Noch.'}</p>
