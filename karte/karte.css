@@ -143,3 +143,15 @@ html.smk-lock,html.smk-lock body{overflow:hidden}
 .smk-tag:hover{background:#B32A1B}
 .smk-tag:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .smk.full .smk-tag{display:none}
+
+/* Übersicht einklappbar */
+.smk-hx{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--ink2);font:400 20px/1 var(--o)!important;cursor:pointer;display:grid;place-items:center}
+.smk-hx:hover{background:var(--bg);color:var(--ink)}
+.smk-head h2{padding-right:26px}
+.smk-hb{display:none!important;top:calc(16px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));height:48px;padding:0 16px;align-items:center;gap:8px;font:700 14px var(--o)!important;cursor:pointer;white-space:nowrap}
+.smk.full.hc .smk-head{display:none}
+.smk.full.hc .smk-hb{display:inline-flex!important;animation:smkpop .22s ease-out}
+.smk.full:not(.hc) .smk-head{animation:smkpop .22s ease-out}
+@keyframes smkpop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.smk-hb,.smk-head{animation:none!important}}
+.smk-head,.smk-hb{transform-origin:top left}

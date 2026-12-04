@@ -31,10 +31,12 @@ EL.insertAdjacentHTML('beforeend',`
 <div class="smk-gest" aria-hidden="true"><div class="g-hand"><span class="g-d g-d1"></span><span class="g-d g-d2"></span><svg viewBox="0 0 64 80" width="64" height="80"><path d="M22 30V10c0-3 2.2-5 5-5s5 2 5 5v16-6c0-3 2.2-5 5-5s5 2 5 5v8-4c0-3 2.2-5 5-5s5 2 5 5v22c0 12-8 22-20 22h-4c-6 0-11-3-14-8L4 45c-2-3 0-7 3.5-7 1.6 0 3 .7 4 2l10.5 13z"/></svg></div><p>${touch?'Probiert’s aus: mit zwei Fingern zoomen, Nadeln antippen':'Probiert’s aus: Karte ziehen, Nadeln anklicken'}</p></div>
 <div class="smk-p smk-bar"><div class="s" id="smk-sum"></div><button type="button" class="smk-open" aria-label="Karte im Vollbild öffnen"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>Vollbild</button></div>
 <section class="smk-p smk-head smk-f" aria-label="Unsere Anlagen">
+ <button type="button" class="smk-hx" aria-label="Übersicht einklappen" aria-expanded="true">×</button>
  <h2>Gebaut in eurer Nachbarschaft.</h2>
  <p class="lead">Jede Nadel ist eine Anlage von uns. Der Standort ist absichtlich nur ungefähr. Tippt drauf für die technischen Daten.</p>
  <div class="smk-stats"></div><div class="smk-chips"></div><div class="smk-chips smk-yrs"></div>
 </section>
+<button type="button" class="smk-p smk-hb smk-f" aria-label="Übersicht wieder öffnen"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h6"/></svg>Übersicht</button>
 <button type="button" class="smk-p smk-x smk-f">Verkleinern ✕</button>
 <aside class="smk-p smk-card smk-f" hidden aria-live="polite"></aside>
 <div class="smk-p smk-inset smk-f"></div>
@@ -200,6 +202,8 @@ function start(){
  addEventListener('keydown',e=>{if(e.key==='Escape'&&isFull())setFull(false)});
  $('.smk-open').addEventListener('click',()=>setFull(true));$('.smk-tag').addEventListener('click',()=>setFull(true));
  $('.smk-x').addEventListener('click',()=>setFull(false));
+ function setHead(c){EL.classList.toggle('hc',c);$('.smk-hx').setAttribute('aria-expanded',String(!c));if(EL.classList.contains('open'))fitCard();(c?$('.smk-hb'):$('.smk-hx')).focus({preventScroll:true})}
+ $('.smk-hx').addEventListener('click',()=>setHead(true));$('.smk-hb').addEventListener('click',()=>setHead(false));
  function act(e){
   const c=e.target.closest('.cl');if(c){const g=groups[+c.dataset.g];if(!isFull())setFull(true);zoomTo(g.m,Math.max(T.k/KREF*2.2,3));return}
   const p=e.target.closest('.pin');if(p){sel=groups[+p.dataset.g].m[0];if(!isFull())setFull(true);showCard(sel);rebuildPins();return}
@@ -207,7 +211,7 @@ function start(){
  }
  EL.querySelector('.smk-ov').addEventListener('click',act);
  EL.querySelector('.smk-ov').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
- function fitCard(){const h=$('.smk-head').getBoundingClientRect(),e=EL.getBoundingClientRect();EL.style.setProperty('--hb',Math.round(h.bottom-e.top)+'px')}
+ function fitCard(){const h=$(EL.classList.contains('hc')?'.smk-hb':'.smk-head').getBoundingClientRect(),e=EL.getBoundingClientRect();EL.style.setProperty('--hb',Math.round(h.bottom-e.top)+'px')}
  function openCard(html){const c=$('.smk-card');c.hidden=false;EL.classList.add('open');fitCard();c.innerHTML='<button class="x" type="button" aria-label="Schließen">×</button>'+html}
  function showLm(l){
   const near=SITES.filter(s=>s.near===l.n);
