@@ -14,10 +14,18 @@
 ## Seiten
 
 - [Startseite](https://www.strom-macher.at/): Leistungen, Karte der Referenzanlagen, PV-Überschlagsrechner, Ablauf, Team, Kontakt
+- [Photovoltaik im Bezirk Mödling](https://www.strom-macher.at/photovoltaik-moedling.html): 108 Anlagen im Bezirk, typische Größe, Ablauf
+- [Photovoltaik in Wien](https://www.strom-macher.at/photovoltaik-wien.html)
+- [PV-Service, Wartung & Reparatur](https://www.strom-macher.at/photovoltaik-service-wartung.html): auch für fremde Anlagen
+- [Zählerschrank & Verteiler](https://www.strom-macher.at/zaehlerschrank-verteiler.html)
+- [Elektriker in Mödling & Hinterbrühl](https://www.strom-macher.at/elektriker-moedling.html): Hauselektrik, E-Check, Störungen
 - [Häufige Fragen](https://www.strom-macher.at/faq.html): Kosten, Dauer, Einsatzgebiet, Netzanmeldung, Speicher, Zählerschrank, Störungen
 - [Blog](https://www.strom-macher.at/blog.html)
 - [Wie groß muss eure PV-Anlage sein?](https://www.strom-macher.at/blog-photovoltaik-dimensionierung.html)
 - [Wie groß muss euer Batteriespeicher sein?](https://www.strom-macher.at/blog-speicher-dimensionierung.html)
+- [162 PV-Anlagen: Was wir daraus gelernt haben](https://www.strom-macher.at/blog-pv-zahlen-162-anlagen.html): Auswertung eigener Anlagendaten
+- [PV-Anlage warten: Was wirklich nötig ist](https://www.strom-macher.at/blog-pv-wartung.html)
+- [Zählerschrank tauschen: So läuft der Tag ab](https://www.strom-macher.at/blog-zaehlerschrank-tauschen.html)
 - [Wann muss der Verteiler erneuert werden?](https://www.strom-macher.at/blog-sicherheitstechnik-fi-schutzschalter.html)
 - [PV-Konfigurator](https://strom-macher.solarmaker.com/): genauere Planung online
 - [Impressum](https://www.strom-macher.at/impressum.html)
