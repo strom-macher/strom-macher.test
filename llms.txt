@@ -1,0 +1,23 @@
+# strom-macher
+
+> Elektriker und Photovoltaik-Fachbetrieb aus Hinterbrühl bei Mödling (Niederösterreich), Marke der km-motion GmbH. Verteilerumbau, PV-Anlagen, Speicher, Wallbox, Hauselektrik und Störungsdienst aus einer Hand, mit eigenem Team ohne Subfirmen.
+
+## Eckdaten
+
+- Einsatzgebiet: rund 40 km um Hinterbrühl – Bezirke Mödling und Baden, Wien (vor allem Süden), St. Pölten und Umgebung
+- Referenzen: 162 Anlagen seit 2022, zusammen 2.022 kWp Photovoltaik und 1.370 kWh Speicher (Stand Dezember 2026); die meisten in Mödling, Wien, Hinterbrühl, Maria Enzersdorf, Brunn am Gebirge, Biedermannsdorf, Perchtoldsdorf und Guntramsdorf
+- Arbeitsweise: zuerst Bestand und Zählerschrank prüfen, dann planen; Angebot mit Stückliste, Fabrikaten und Preis; Anmeldung beim Netzbetreiber inklusive; Übergabe mit Messprotokoll und Prüfbericht
+- Störungen: Hotline nimmt Meldungen jederzeit an, Rückmeldung am nächsten Werktag ab 7:00. Kein 24-Stunden-Notdienst.
+- Bürozeiten: Mo–Do 9:00–16:00, Fr 9:00–13:00
+- Kontakt: +43 664 11 09 721 · pv@strom-macher.at · Gaadner Straße 27f/2, 2371 Hinterbrühl
+
+## Seiten
+
+- [Startseite](https://www.strom-macher.at/): Leistungen, Karte der Referenzanlagen, PV-Überschlagsrechner, Ablauf, Team, Kontakt
+- [Häufige Fragen](https://www.strom-macher.at/faq.html): Kosten, Dauer, Einsatzgebiet, Netzanmeldung, Speicher, Zählerschrank, Störungen
+- [Blog](https://www.strom-macher.at/blog.html)
+- [Wie groß muss eure PV-Anlage sein?](https://www.strom-macher.at/blog-photovoltaik-dimensionierung.html)
+- [Wie groß muss euer Batteriespeicher sein?](https://www.strom-macher.at/blog-speicher-dimensionierung.html)
+- [Wann muss der Verteiler erneuert werden?](https://www.strom-macher.at/blog-sicherheitstechnik-fi-schutzschalter.html)
+- [PV-Konfigurator](https://strom-macher.solarmaker.com/): genauere Planung online
+- [Impressum](https://www.strom-macher.at/impressum.html)

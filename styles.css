@@ -432,3 +432,5 @@ html.sheet-lock{overflow:hidden}
   .folder-hint{margin-top:12px;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){.tapcue,.tapcue .tc-ring{animation:none;opacity:1}}
+.hero-map-note{margin:12px 2px 0;font-size:13.5px;line-height:1.5;color:var(--ink-500)}
+@media (max-width:760px){.hero-map-note{margin:8px 10px 0;font-size:12.5px;line-height:1.45}}
