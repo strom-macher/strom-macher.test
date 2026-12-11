@@ -254,6 +254,27 @@
   }
   /* Zusatzfragen (z. B. Speicher-Aktion): jede Gruppe mit data-info="Bezeichnung"
      wird als eigene Zeile vor die Nachricht gestellt, damit sie in der App und in der Büro-Mail steht. */
+  /* Wunschwochen-Ampel: Farben kommen aus den echten Wunschterminen (Server zählt),
+     "ausgebucht" setzt das Team von Hand. Ohne Antwort bleiben die Wochen neutral. */
+  var WK_TXT = ["frei", "Interesse", "großes Interesse", "ausgebucht"];
+  document.querySelectorAll("[data-wochen]").forEach(function (box) {
+    var k = box.getAttribute("data-wochen");
+    fetch(ANFRAGE_URL + "?wochen=" + encodeURIComponent(k), { method: "GET" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.wochen) return;
+        box.querySelectorAll(".wk[data-kw]").forEach(function (l) {
+          var st = d.wochen[l.getAttribute("data-kw")];
+          if (typeof st !== "number") st = 0;
+          l.classList.add("s" + st);
+          var t = l.querySelector(".wk-txt"); if (t) t.textContent = WK_TXT[st] || "";
+          if (st === 3) { var i = l.querySelector("input"); if (i) { i.disabled = true; i.checked = false; } }
+        });
+        var lg = box.querySelector(".wk-legend"); if (lg) lg.classList.add("on");
+      })
+      .catch(function () {});
+  });
+
   function infoText(form) {
     var lines = [];
     form.querySelectorAll("[data-info]").forEach(function (g) {

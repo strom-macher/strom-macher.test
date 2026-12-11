@@ -858,3 +858,21 @@ a { color: var(--azure-ink); }
 .choices.days { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .choices.days .choice span { flex-direction: column; justify-content: center; gap: 2px; min-height: 60px; padding: 8px 2px; text-align: center; font-size: 15px; line-height: 1.15; }
 .choices.days .choice span small { font-size: 12px; font-weight: 400; opacity: .75; }
+
+/* ---------- Wunschwochen mit Ampel (PV-Aktion) ---------- */
+.choices.weeks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 560px) { .choices.weeks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.choices.weeks .choice span { position: relative; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; min-height: 66px; padding: 8px 10px; font-size: 15px; line-height: 1.2; }
+.choices.weeks .choice span small { font-size: 12px; font-weight: 400; opacity: .75; }
+.choices.weeks .wk-dot { position: absolute; top: 9px; right: 9px; }
+.choices.weeks .wk-txt { font-style: normal; font-size: 11px; opacity: .8; }
+.wk-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: transparent; }
+.wk-dot.s0, .wk.s0 .wk-dot { background: #2FA866; }
+.wk-dot.s1, .wk.s1 .wk-dot { background: #E8B400; }
+.wk-dot.s2, .wk.s2 .wk-dot { background: #F07D19; }
+.wk-dot.s3, .wk.s3 .wk-dot { background: #DC3E2C; }
+.wk.s3 span { opacity: .5; cursor: not-allowed; text-decoration: line-through; }
+.wk-flex { margin-top: 8px; }
+.wk-legend { display: none; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 12px 0 0; padding: 0; font-size: 13px; color: var(--ink-500); }
+.wk-legend.on { display: flex; }
+.wk-legend li { display: flex; align-items: center; gap: 6px; }
