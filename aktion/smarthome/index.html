@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loxone Smart Home: 5 % Rabatt als Referenzhaus | strom-macher</title>
+<meta name="description" content="Loxone Smart Home aus Mödling. Als Referenzhaus bekommen Sie 5 % Rabatt auf den gesamten Auftrag. Für Neubau, Sanierung und bestehende Häuser.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E1116">
+<meta property="og:title" content="Dieses Haus schaltet sich selbst. | strom-macher">
+<meta property="og:description" content="Loxone Smart Home als Referenzhaus: 5 % Rabatt auf den gesamten Auftrag.">
+<meta property="og:image" content="https://www.strom-macher.at/aktion/smarthome/img/teilen.jpg">
+<meta property="og:url" content="https://www.strom-macher.at/aktion/smarthome/">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-mark.svg">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/outfit-700.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/lp.css?v=20261222">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+  /* Nur Loxone-Referenzaktion: schaltbares Haus, Tagesablauf, Angebot, drei Häuser.
+     Die Bilder verwenden die Logofarben (Druckwelt), alles andere kommt aus lp.css. */
+  .hero-haus { background: #0C3B57; }
+  .hero-haus::after { display: none; }
+  .hero-haus .wrap { padding-top: clamp(32px, 4.5vw, 60px); padding-bottom: 0; }
+  .hero-haus h1 { text-wrap: balance; }
+  .hero-haus .lede { max-width: 600px; color: #E3EDF3; }
+  .haus-bild { position: relative; height: clamp(300px, 86vw, 460px); margin-top: 8px; background: url("img/teilen.jpg") center bottom / cover no-repeat; }
+  .haus-bild.bereit { background: none; }
+  .haus-bild canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .schaltpult { background: var(--ink-900); padding: 20px 0 28px; }
+  .hero-haus .schaltpult .wrap { padding-top: 0; padding-bottom: 0; max-width: 880px; }
+  .schalter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .schalter button { min-height: 64px; padding: 10px 14px; border: 1px solid var(--line-dark); border-radius: 14px; background: var(--ink-800); color: var(--on-dark); font: 600 16px/1.25 var(--font-body); text-align: left; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 12px; align-items: center; gap: 0 8px; transition: background-color .2s var(--ease-out), transform .2s var(--ease-out); }
+  .schalter button b { grid-column: 1; font-weight: 400; font-size: 14px; color: var(--on-dark-2); }
+  .schalter button i { grid-column: 2; grid-row: 1 / 3; width: 12px; height: 12px; border-radius: 50%; background: #4A525C; }
+  .schalter button[aria-pressed="true"] i { background: var(--green-bright); }
+  .schalter button:hover { background: #202732; }
+  .schalter button:active { transform: scale(.98); }
+  .schaltpult .btn-light { width: 100%; margin-top: 8px; background: var(--on-dark); color: var(--ink-900); }
+  .schaltpult .btn-light:hover { background: var(--paper-2); }
+  .haus-status { margin: 14px 0 0; min-height: 24px; font-size: 15px; color: var(--on-dark-2); }
+  @media (max-width: 640px) { .schalter { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero-haus .hero-ctas .btn-light { display: none; } .haus-status { min-height: 46px; } }
+
+  html:not(.js) .schaltpult { display: none; }
+  .hint-top { margin: -8px 0 14px; }
+  .choices .choice span { height: 100%; }
+
+  .tag { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px) 16px; }
+  .tag img { width: 100%; border-radius: 16px; }
+  .tag-text { padding: 16px 4px 0; }
+  .tag time { font-family: var(--font-head); font-weight: 700; font-size: 17px; color: var(--red-ink); font-variant-numeric: tabular-nums; }
+  .tag h3 { font-size: clamp(21px, 2.3vw, 26px); line-height: 1.2; margin-top: 2px; }
+  .tag p { margin: 8px 0 0; color: var(--ink-500); max-width: 52ch; }
+  @media (max-width: 720px) { .tag { grid-template-columns: minmax(0, 1fr); } }
+
+  .tausch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 80px); align-items: center; }
+  .tausch .foto { margin: 0 32px 32px 0; border: 12px solid #83D7FA; box-shadow: 16px 16px 0 #96DB97, 32px 32px 0 #FAE27E; }
+  .tausch .foto img { width: 100%; }
+  .tausch .zahl { display: block; font-size: clamp(72px, 11vw, 128px); line-height: .95; }
+  .tausch h2 { max-width: none; }
+  .tausch ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; }
+  .tausch li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; }
+  .tausch li svg { color: var(--green-ink); margin-top: 2px; }
+  .tausch li b { display: block; font-family: var(--font-head); font-size: 17px; }
+  .tausch li span { color: var(--ink-500); }
+  .tausch .asterisk-note { font-size: 14px; }
+  @media (max-width: 860px) { .tausch { grid-template-columns: minmax(0, 1fr); } .tausch .foto { order: 2; } }
+
+  .haus-karten { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .haus-karte { background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .haus-karte img { width: 100%; max-width: 240px; margin: 16px auto 0; }
+  .haus-karte > div { border-top: 8px solid #83D7FA; padding: 20px 24px 24px; }
+  .haus-karte:nth-child(2) > div { border-color: #96DB97; }
+  .haus-karte:nth-child(3) > div { border-color: #FAE27E; }
+  .haus-karte h3 { font-size: 20px; }
+  .haus-karte p { margin: 8px 0 0; color: var(--ink-500); font-size: 15px; }
+  @media (max-width: 860px) { .haus-karten { grid-template-columns: minmax(0, 1fr); } .haus-karte { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: stretch; } .haus-karte img { margin: auto 0 0; padding: 12px 0 0 12px; } .haus-karte > div { border-top: 0; border-left: 8px solid #83D7FA; padding: 18px 20px; } }
+  .marke-hinweis { font-size: 13px; color: var(--on-dark-2); width: 100%; margin: 0; }
+</style>
+<!--
+  Landing Page „Loxone-Referenzaktion“ (Meta-Werbung ab Jänner 2027). Ansprache „Sie“ wie im Video.
+  Angebot (Fabian, 01.01.2027): 5 % Rabatt auf den gesamten Auftrag, wenn wir das Projekt als Referenz annehmen. Keine Stückzahl nennen.
+  Anfragen → Supabase-Funktion „anfrage“. Achtung: Der Server kennt „smarthome“ noch nicht und verlangt dann E-Mail und Nachricht.
+  Deshalb kampagne=elektriker und leistung=„Loxone Smart Home …“; dazu steht „Aktion: …“ als erste Zeile in der Nachricht.
+  Das Loxone-Logo nur als Originaldatei aus dem Partnerbereich einsetzen, nie nachzeichnen.
+-->
+</head>
+<body>
+
+<div class="infobar">
+  <div class="wrap">
+    <span>Regional aus Mödling</span>
+    <span>Zertifizierter Loxone-Partner</span>
+    <span>Rund 40 km Umkreis</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="https://www.strom-macher.at" aria-label="strom-macher Startseite">
+      <img src="../assets/logo-mark.svg" alt="" width="26" height="30">
+      <b>strom-macher</b>
+    </a>
+    <div class="header-cta">
+      <a class="btn btn-secondary btn-sm" href="tel:+436641109721">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2z"/></svg>
+        Anrufen
+      </a>
+      <a class="btn btn-primary btn-sm" href="#bewerben">Jetzt bewerben</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero mit schaltbarem Haus (haus.js) -->
+  <section class="hero hero-haus">
+    <div class="wrap">
+      <p class="eyebrow">Loxone-Referenzaktion</p>
+      <h1>Dieses Haus schaltet sich selbst.</h1>
+      <p class="lede">Ihres bald auch? Werden Sie unser Referenzhaus: Sie bekommen 5&nbsp;%&nbsp;Rabatt auf den gesamten Auftrag, wir dürfen Ihr Haus herzeigen.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#bewerben">Als Referenzhaus bewerben</a>
+        <a class="btn btn-light" href="tel:+436641109721">+43 664 11 09 721</a>
+      </div>
+    </div>
+    <div class="haus-bild"><canvas id="haus" role="img" aria-label="Gezeichnetes Einfamilienhaus am Abend. Die Schalter darunter schalten Licht, Jalousien, Heizung und Alarm."></canvas></div>
+    <div class="schaltpult">
+      <div class="wrap">
+        <div class="schalter" role="group" aria-label="Haus ausprobieren">
+          <button type="button" data-schalter="licht" aria-pressed="false">Licht <b>aus</b><i aria-hidden="true"></i></button>
+          <button type="button" data-schalter="jalousien" aria-pressed="false">Jalousien <b>offen</b><i aria-hidden="true"></i></button>
+          <button type="button" data-schalter="heizung" aria-pressed="true">Heizung <b>an</b><i aria-hidden="true"></i></button>
+          <button type="button" data-schalter="alarm" aria-pressed="false">Alarm <b>aus</b><i aria-hidden="true"></i></button>
+        </div>
+        <button type="button" class="btn btn-light" data-gehen="weg">Ich gehe jetzt</button>
+        <p class="haus-status" role="status" aria-live="polite">Probieren Sie es aus: ein Tipp auf „Ich gehe jetzt“, und das Haus macht den Rest.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="bewerben">
+    <div class="wrap">
+      <p class="kicker">Rund eine Minute</p>
+      <h2>Ihr Haus als Referenz bewerben.</h2>
+
+      <div class="form-grid">
+        <div class="form-aside">
+          <p>Unverbindlich und kostenlos. Wir melden uns innerhalb eines Werktags, lernen Ihr Projekt kennen und sagen Ihnen, ob es als Referenz passt.</p>
+          <p><strong>Tipp:</strong> Einen Grundriss oder Plan können Sie nach der Bewerbung einfach an <a href="mailto:pv@strom-macher.at?subject=Loxone-Referenzaktion">pv@strom-macher.at</a> schicken. Dann sind wir beim ersten Gespräch schon weiter.</p>
+          <div class="contact-line">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2z"/></svg>
+            <a href="tel:+436641109721">+43 664 11 09 721</a>
+          </div>
+        </div>
+
+        <form class="lead-form" method="POST" action="#" data-kampagne="elektriker" data-danke="danke/">
+          <p class="hp" aria-hidden="true"><label>Dieses Feld bitte leer lassen<input type="text" name="hp_kz" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-form-type="other"></label></p>
+          <input type="hidden" name="leistung" value="Loxone Smart Home (Referenzaktion 5 %)">
+          <span data-info="Aktion" hidden><input type="checkbox" value="Loxone-Referenzaktion, 5 % Rabatt auf den gesamten Auftrag" checked tabindex="-1" aria-hidden="true"></span>
+
+          <div class="wizard-progress" aria-hidden="true"><span class="wp-text"></span><span>rund 1 Minute</span></div>
+          <div class="wizard-bar" aria-hidden="true"><i></i></div>
+
+          <div class="fstep">
+            <fieldset class="field" data-info="Haus">
+              <legend>Um welches Haus geht es?</legend>
+              <div class="choices one">
+                <label class="choice"><input type="radio" name="hausart" value="Neubau" required><span>Neubau</span></label>
+                <label class="choice"><input type="radio" name="hausart" value="Sanierung"><span>Sanierung</span></label>
+                <label class="choice"><input type="radio" name="hausart" value="Bestehendes Haus"><span>Bestehendes Haus</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="fstep">
+            <fieldset class="field" data-info="Soll können">
+              <legend>Was soll Ihr Haus selbst schalten?</legend>
+              <p class="field-hint hint-top">Mehrere möglich. Noch unsicher? Einfach auf „Weiter“.</p>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="funktion" value="Licht"><span>Licht</span></label>
+                <label class="choice"><input type="checkbox" name="funktion" value="Jalousien und Beschattung"><span>Jalousien</span></label>
+                <label class="choice"><input type="checkbox" name="funktion" value="Heizung und Kühlung"><span>Heizung, Kühlung</span></label>
+                <label class="choice"><input type="checkbox" name="funktion" value="Alarm und Zutritt"><span>Alarm, Zutritt</span></label>
+                <label class="choice"><input type="checkbox" name="funktion" value="Musik"><span>Musik</span></label>
+                <label class="choice"><input type="checkbox" name="funktion" value="PV, Speicher, Wallbox"><span>PV, Speicher, Auto</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="fstep">
+            <fieldset class="field" data-info="Start">
+              <legend>Wann soll es losgehen?</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="start" value="In den nächsten 3 Monaten" required><span>In den nächsten 3 Monaten</span></label>
+                <label class="choice"><input type="radio" name="start" value="In 3 bis 6 Monaten"><span>In 3 bis 6 Monaten</span></label>
+                <label class="choice"><input type="radio" name="start" value="Später"><span>Später</span></label>
+                <label class="choice"><input type="radio" name="start" value="Noch offen"><span>Weiß ich noch nicht</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="fstep">
+            <fieldset class="field" data-info="Referenz">
+              <legend>Dürfen wir Ihr Haus danach herzeigen?</legend>
+              <div class="choices one">
+                <label class="choice"><input type="radio" name="referenz" value="Ja, gerne" required><span>Ja, gerne</span></label>
+                <label class="choice"><input type="radio" name="referenz" value="Ja, ohne Name und Adresse"><span>Ja, aber ohne Name und Adresse</span></label>
+                <label class="choice"><input type="radio" name="referenz" value="Zuerst besprechen"><span>Das möchte ich zuerst besprechen</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="fstep">
+            <div class="field">
+              <label for="f-ort">Wo steht Ihr Haus?</label>
+              <input id="f-ort" name="plzort" type="text" autocomplete="postal-code" placeholder="PLZ und Ort, z. B. 2500 Baden" required>
+              <p class="field-hint">Wir arbeiten rund 40 km um Mödling.</p>
+            </div>
+          </div>
+          <div class="fstep">
+            <p class="qhead">Wie erreichen wir Sie?</p>
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Vor- und Nachname" required>
+            </div>
+            <div class="field">
+              <label for="f-tel">Telefon</label>
+              <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="z. B. 0664 1234567" required>
+            </div>
+            <div class="field">
+              <label for="f-mail">E-Mail <span class="opt">(optional, für die Bestätigung)</span></label>
+              <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="name@beispiel.at">
+            </div>
+            <div class="field">
+              <label for="f-msg">Erzählen Sie kurz von Ihrem Projekt <span class="opt">(optional)</span></label>
+              <textarea id="f-msg" name="nachricht" maxlength="2000" placeholder="z. B. Rohbau steht ab Mai, rund 140 m², PV-Anlage von Fronius vorhanden …"></textarea>
+            </div>
+            <label class="consent">
+              <input type="checkbox" name="datenschutz_ok" value="ja" required>
+              <span>Ich habe die <a href="https://www.strom-macher.at/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verarbeitet werden.</span>
+            </label>
+            <button class="btn btn-primary" type="submit">Als Referenzhaus bewerben</button>
+          </div>
+
+          <div class="wizard-controls">
+            <button type="button" class="btn-back" aria-label="Zurück" disabled>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+            <button type="button" class="btn btn-primary btn-next">Weiter</button>
+          </div>
+
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <p class="form-hint">Ihre Bewerbung landet direkt bei uns, nicht in einem Callcenter.</p>
+          <noscript><p class="form-hint">Ohne JavaScript funktioniert das Formular nicht. Bitte rufen Sie uns an: +43 664 11 09 721.</p></noscript>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="tag">
+    <div class="wrap">
+      <h2 class="reveal">Ein Tag, an dem Sie nichts schalten.</h2>
+      <p class="section-intro reveal">Licht, Jalousien, Heizung, Alarm, Musik und Strom hängen an einer Steuerung. Deshalb weiß das Haus, was gerade zu tun ist.</p>
+      <ol class="tag">
+        <li class="reveal">
+          <img src="img/morgen-1080.webp" srcset="img/morgen-600.webp 600w, img/morgen-1080.webp 1080w" sizes="(max-width: 720px) 100vw, 540px" width="1080" height="864" alt="Gezeichnetes Schlafzimmer am Morgen: Die Jalousie ist oben, Licht und Musik laufen, die Katze auf dem Bett ist wach" loading="lazy">
+          <div class="tag-text"><time>06:30</time><h3>Wach, bevor Sie es sind.</h3><p>Die Jalousien fahren hoch, das Bad ist warm, in der Küche läuft Ihre Musik. Sie sagen einmal, wie Ihr Morgen aussieht. Den Rest macht das Haus.</p></div>
+        </li>
+        <li class="reveal">
+          <img src="img/mittag-1080.webp" srcset="img/mittag-600.webp 600w, img/mittag-1080.webp 1080w" sizes="(max-width: 720px) 100vw, 540px" width="1080" height="864" alt="Gezeichnete Terrassentür: Die Jalousie fährt von selbst herunter, drinnen sitzt die Katze" loading="lazy">
+          <div class="tag-text"><time>12:15</time><h3>Zu viel Sonne? Schon erledigt.</h3><p>Wird es draußen heiß, fahren die Jalousien herunter, bevor die Hitze im Wohnzimmer steht. Auch wenn niemand daheim ist.</p></div>
+        </li>
+        <li class="reveal">
+          <img src="img/strom-1080.webp" srcset="img/strom-600.webp 600w, img/strom-1080.webp 1080w" sizes="(max-width: 720px) 100vw, 540px" width="1080" height="864" alt="Gezeichneter Carport: Strom fließt vom PV-Dach in den Speicher und weiter über die Wallbox ins Auto" loading="lazy">
+          <div class="tag-text"><time>14:40</time><h3>Strom übrig? Dann lädt das Auto.</h3><p>PV-Anlage, Speicher und Wallbox arbeiten zusammen. Was das Haus gerade nicht braucht, geht in den Speicher oder ins Auto.</p></div>
+        </li>
+        <li class="reveal">
+          <img src="img/gehen-1080.webp" srcset="img/gehen-600.webp 600w, img/gehen-1080.webp 1080w" sizes="(max-width: 720px) 100vw, 540px" width="1080" height="864" alt="Gezeichnetes Haus bei Nacht: alles dunkel, Jalousien zu, eine grüne Linie rund ums Haus zeigt den Alarm" loading="lazy">
+          <div class="tag-text"><time>18:05</time><h3>Sie gehen. Ein Tipp genügt.</h3><p>Licht aus, Jalousien zu, Heizung runter, Alarm an. Sie fahren los und müssen nicht noch einmal zurück.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="angebot">
+    <div class="wrap tausch">
+      <div class="foto reveal"><img src="img/referenzhaus.webp" width="756" height="526" alt="Gezeichnetes Einfamilienhaus mit PV-Anlage, Carport und Wärmepumpe als Referenzfoto" loading="lazy"></div>
+      <div class="reveal">
+        <h2><span class="zahl">5&nbsp;%</span> Rabatt für Sie.<br>Ein Vorzeigehaus für uns.</h2>
+        <ul>
+          <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Auf den gesamten Auftrag</b><span>Smart Home, Elektrik und Montage.</span></div></li>
+          <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Dafür machen wir Fotos und kurze Videos</b><span>Für unsere Website und Werbung, auf Wunsch ohne Namen und ohne Adresse.</span></div></li>
+          <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Für Neubau, Sanierung und bestehende Häuser</b><span>Auch wenn Sie nur mit Licht und Jalousien anfangen.</span></div></li>
+        </ul>
+        <p class="asterisk-note">Der Rabatt gilt für Projekte, die wir als Referenz annehmen. Ob Ihres dabei ist, sagen wir Ihnen vor dem Angebot.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="haeuser">
+    <div class="wrap">
+      <h2 class="reveal">Geht auch in Ihrem Haus.</h2>
+      <div class="haus-karten">
+        <article class="haus-karte reveal">
+          <img src="img/neubau.webp" width="330" height="330" alt="" loading="lazy">
+          <div><h3>Neubau</h3><p>Melden Sie sich am besten, bevor die Leitungen geplant sind. Dann liegt jedes Kabel gleich dort, wo das Haus es später braucht.</p></div>
+        </article>
+        <article class="haus-karte reveal">
+          <img src="img/sanierung.webp" width="330" height="330" alt="" loading="lazy">
+          <div><h3>Sanierung</h3><p>Wo die Wände ohnehin offen sind, ziehen wir neue Leitungen mit. Räume, die so bleiben, binden wir per Funk ein.</p></div>
+        </article>
+        <article class="haus-karte reveal">
+          <img src="img/bestand.webp" width="330" height="330" alt="" loading="lazy">
+          <div><h3>Bestehendes Haus</h3><p>Vieles geht per Funk, ohne Stemmen und ohne neue Leitungen. Was bei Ihnen sinnvoll ist, schauen wir uns vor Ort an.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ablauf">
+    <div class="wrap">
+      <p class="kicker reveal">So läuft es ab</p>
+      <h2 class="reveal">Vier Schritte, keine Überraschungen.</h2>
+
+      <div class="steps">
+        <article class="step reveal">
+          <span class="num">01</span>
+          <h3>Bewerben</h3>
+          <p>Ein paar Fragen antippen, fertig. Wir melden uns innerhalb eines Werktags.</p>
+        </article>
+        <article class="step reveal">
+          <span class="num">02</span>
+          <h3>Anschauen</h3>
+          <p>Wir besichtigen Ihr Haus oder gehen den Plan durch. Danach wissen Sie, was möglich ist und ob Ihr Projekt als Referenz passt.</p>
+        </article>
+        <article class="step reveal">
+          <span class="num">03</span>
+          <h3>Angebot</h3>
+          <p>Sie bekommen ein Angebot, in dem die 5&nbsp;% schon abgezogen sind. Sie entscheiden in Ruhe.</p>
+        </article>
+        <article class="step reveal">
+          <span class="num">04</span>
+          <h3>Einbauen und herzeigen</h3>
+          <p>Wir montieren, programmieren und erklären Ihnen alles. Zum Schluss machen wir die Fotos, die wir vorher abgesprochen haben.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="team">
+    <div class="wrap">
+      <p class="kicker reveal">Warum strom-macher</p>
+      <h2 class="reveal">Die Leute, die dann auch kommen.</h2>
+
+      <div class="why">
+        <div class="why-img reveal">
+          <img src="../assets/teamfoto-1200.jpg" srcset="../assets/teamfoto-600.jpg 600w, ../assets/teamfoto-1200.jpg 1200w" sizes="(max-width: 860px) 100vw, 50vw" width="1200" height="900" alt="Das strom-macher Team, acht Elektrotechniker in der Schulungshalle" loading="lazy">
+        </div>
+        <ul>
+          <li class="reveal">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <div><b>Eigenes Team, keine Subfirmen</b><span>Wer Sie berät, steht auch auf Ihrer Baustelle. Wir sind zertifizierter Loxone-Partner.</span></div>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <div><b>Elektrotechnik, PV und Loxone</b><span>Licht, Verteiler, Speicher, Wallbox und Steuerung kommen aus einem Betrieb. Niemand schiebt die Schuld auf den anderen.</span></div>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <div><b>Dokumentation zu jedem Projekt</b><span>Prüfbericht, Schaltplan und Datenblätter, digital und auch in fünf Jahren noch auffindbar.</span></div>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <div><b>Erreichbar, wenn etwas ist</b><span>Die Hotline nimmt Ihre Meldung jederzeit auf, Rückmeldung am nächsten Werktag ab 7:00 Uhr.</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <p class="kicker reveal">Häufige Fragen</p>
+      <h2 class="reveal">Was Sie vorher wissen sollten.</h2>
+      <div class="faq-list reveal">
+        <details>
+          <summary>Wo ist der Haken?</summary>
+          <p>Es gibt keinen. Wir bauen unser Loxone-Geschäft aus und brauchen Häuser aus der Region, die wir herzeigen können. Dafür geben wir 5 % Rabatt. Mehr steckt nicht dahinter.</p>
+        </details>
+        <details>
+          <summary>Was zeigen Sie dann von meinem Haus?</summary>
+          <p>Fotos und kurze Videos von der fertigen Anlage, zum Beispiel vom Verteiler, von den Schaltern und vom Licht. Wir verwenden sie auf unserer Website und in unserer Werbung, auf Wunsch ohne Namen und ohne Adresse. Was wir aufnehmen, sprechen wir vorher mit Ihnen ab.</p>
+        </details>
+        <details>
+          <summary>Muss gleich das ganze Haus smart werden?</summary>
+          <p>Nein. Sie können zum Beispiel mit Licht und Jalousien anfangen und später erweitern. Loxone lässt sich nachträglich ausbauen, ohne dass man von vorne beginnt.</p>
+        </details>
+        <details>
+          <summary>Was passiert, wenn das Internet ausfällt?</summary>
+          <p>Das Haus schaltet weiter. Die Steuerung sitzt bei Ihnen im Verteiler und nicht in einer Cloud. Internet brauchen Sie nur für Dinge wie den Zugriff von unterwegs.</p>
+        </details>
+        <details>
+          <summary>Kann ich das Licht noch ganz normal einschalten?</summary>
+          <p>Ja. An der Wand bleibt ein Taster, den auch Ihre Gäste verstehen. Die App ist ein Zusatz und keine Pflicht.</p>
+        </details>
+        <details>
+          <summary>Ich habe schon eine PV-Anlage. Passt das zusammen?</summary>
+          <p>Meistens ja. Gängige Wechselrichter, Speicher und Wallboxen lassen sich einbinden. Schreiben Sie uns die Marke ins letzte Feld, dann prüfen wir das vorab.</p>
+        </details>
+        <details>
+          <summary>Was kostet mich die Bewerbung?</summary>
+          <p>Nichts. Bewerbung, Gespräch und Besichtigung sind kostenlos und unverbindlich. Verbindlich wird es erst, wenn Sie das Angebot annehmen.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt final-cta">
+    <div class="wrap">
+      <h2 class="reveal">Wir suchen Häuser,<br>die wir herzeigen dürfen.</h2>
+      <p class="section-intro reveal">Eine Minute für die Bewerbung, Rückmeldung innerhalb eines Werktags.</p>
+      <div class="hero-ctas reveal">
+        <a class="btn btn-primary" href="#bewerben">Als Referenzhaus bewerben</a>
+        <a class="btn btn-secondary" href="tel:+436641109721">+43 664 11 09 721</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <address>strom-macher, km-motion GmbH<br>Gaadner Straße 27f/2, 2371 Hinterbrühl</address>
+    <nav aria-label="Rechtliches">
+      <a href="https://www.strom-macher.at/impressum.html">Impressum</a>
+      <a href="https://www.strom-macher.at/datenschutz.html">Datenschutz</a>
+      <button type="button" data-cookie-settings>Cookie-Einstellungen</button>
+      <a href="https://www.strom-macher.at">strom-macher.at</a>
+    </nav>
+    <p class="marke-hinweis">Loxone ist eine Marke der Loxone Electronics GmbH. Die Häuser auf dieser Seite sind gezeichnet und zeigen Beispiele.</p>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <div class="inner">
+    <a class="btn btn-secondary btn-sm" href="tel:+436641109721">Anrufen</a>
+    <a class="btn btn-primary btn-sm" href="#bewerben">Jetzt bewerben</a>
+  </div>
+</div>
+
+<script src="haus.js?v=20270101" defer></script>
+<script src="../assets/lp.js?v=20261222" defer></script>
+</body>
+</html>
